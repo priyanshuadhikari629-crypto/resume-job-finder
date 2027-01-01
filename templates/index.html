@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JobMatch AI - Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <strong>JobMatch AI</strong>
+    <div>
+      <a href="/">Home</a>
+      <a href="/employer">Employer</a>
+      <a href="/employee">Employee</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="hero">
+      <h1>Welcome to JobMatch AI</h1>
+      <p>Choose your role to post job listings or scan your resume with AI.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Employer Portal</h2>
+        <p>Post new job listings with required skills and descriptions for candidates to match against.</p>
+        <a href="/employer" class="btn">Enter as Employer</a>
+      </div>
+
+      <div class="card">
+        <h2>Employee Portal</h2>
+        <p>Upload your PDF resume and let AI match you with posted jobs plus live LinkedIn, Indeed, and Merojob searches.</p>
+        <a href="/employee" class="btn btn-secondary">Enter as Employee</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

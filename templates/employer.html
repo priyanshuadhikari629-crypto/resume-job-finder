@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employer Portal - JobMatch AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <strong>JobMatch AI</strong>
+    <div>
+      <a href="/">Home</a>
+      <a href="/employer">Employer</a>
+      <a href="/employee">Employee</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <h2>Post a New Job Listing</h2>
+      <form method="POST">
+        <label>Job Title</label>
+        <input type="text" name="title" placeholder="e.g. Junior Python Developer" required>
+
+        <label>Company Name</label>
+        <input type="text" name="company" placeholder="e.g. Tech Nepal Pvt. Ltd." required>
+
+        <label>Location</label>
+        <input type="text" name="location" placeholder="e.g. Kathmandu / Remote" required>
+
+        <label>Required Skills</label>
+        <input type="text" name="skills" placeholder="e.g. Python, Flask, HTML, CSS" required>
+
+        <label>Job Description</label>
+        <textarea name="description" rows="4" placeholder="Brief summary of responsibilities..." required></textarea>
+
+        <button type="submit" class="btn">Publish Job Listing</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Active Employer Job Listings ({{ jobs|length }})</h2>
+      {% if jobs %}
+        {% for job in jobs %}
+          <div class="job-item">
+            <h3>{{ job.title }} — {{ job.company }}</h3>
+            <p><strong>Location:</strong> {{ job.location }} | <strong>Skills:</strong> {{ job.skills }}</p>
+            <p>{{ job.description }}</p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No jobs posted yet. Add your first listing above.</p>
+      {% endif %}
+    </div>
+  </main>
+</body>
+</html>

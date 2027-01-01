@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Portal - JobMatch AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <strong>JobMatch AI</strong>
+    <div>
+      <a href="/">Home</a>
+      <a href="/employer">Employer</a>
+      <a href="/employee">Employee</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <h2>Upload Your Resume (PDF)</h2>
+      <p>Our AI will compare your resume against employer listings and generate targeted web searches.</p>
+
+      {% if error %}
+        <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" enctype="multipart/form-data">
+        <label>Select PDF File</label>
+        <input type="file" name="resume" accept=".pdf" required>
+        <button type="submit" class="btn">Scan & Match Jobs</button>
+      </form>
+    </div>
+
+    {% if results %}
+      <div class="card">
+        <h2>Employer Job Matches</h2>
+        {% if results.employer_matches %}
+          {% for m in results.employer_matches %}
+            <div class="job-item">
+              <h3>{{ m.title }} — {{ m.company }} <span class="badge">{{ m.fit_score }}</span></h3>
+              <p>{{ m.match_reason }}</p>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p>No strong matches found in current employer listings yet.</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>External Job Board Searches</h2>
+        <p>Search live openings on LinkedIn, Indeed, and Merojob based on your resume:</p>
+        {% for item in search_links %}
+          <div class="job-item">
+            <strong>{{ item.keyword }}</strong>
+            <div class="link-row">
+              <a href="{{ item.linkedin }}" target="_blank">Search LinkedIn</a>
+              <a href="{{ item.indeed }}" target="_blank">Search Indeed</a>
+              <a href="{{ item.merojob }}" target="_blank">Search Merojob</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Key Strengths</h2>
+          <ul>
+            {% for s in results.strengths %}
+              <li>{{ s }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Suggested Improvements</h2>
+          <ul>
+            {% for tip in results.improvements %}
+              <li>{{ tip }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endif %}
+  </main>
+</body>
+</html>
